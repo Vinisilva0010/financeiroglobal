@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-inter: 'Inter', sans-serif;
+  }
+  
+  * {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 
+           text-white px-6 py-3 rounded-xl font-semibold 
+           hover:shadow-lg hover:shadow-purple-500/50
+           transform hover:scale-105
+           transition-all duration-300
+           focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none;
+  }
+  
+  .btn-secondary {
+    @apply bg-white text-gray-800 px-6 py-3 rounded-xl font-semibold 
+           border-2 border-gray-200
+           hover:border-purple-500 hover:text-purple-600
+           hover:shadow-lg hover:shadow-purple-200
+           transform hover:scale-105
+           transition-all duration-300
+           focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2;
+  }
+  
+  .card {
+    @apply bg-white rounded-2xl shadow-lg p-6 
+           hover:shadow-2xl hover:shadow-purple-200
+           transform hover:-translate-y-2
+           transition-all duration-300
+           border border-gray-100;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 border-2 border-gray-200 rounded-xl 
+           focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200
+           placeholder:text-gray-400
+           transition-all duration-200
+           hover:border-gray-300;
+  }
+  
+  .glass-card {
+    @apply backdrop-blur-lg bg-white/80 rounded-2xl shadow-xl
+           border border-white/20
+           hover:bg-white/90 transition-all duration-300;
+  }
+  
+  .gradient-card {
+    @apply bg-gradient-to-br from-purple-50 to-pink-50 
+           rounded-2xl shadow-lg p-6
+           border border-purple-100
+           hover:shadow-xl transition-all duration-300;
+  }
+  
+  .neon-border {
+    @apply relative;
+  }
+  
+  .neon-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-2xl -z-10;
+    background: linear-gradient(45deg, #a855f7, #ec4899, #3b82f6, #a855f7);
+    background-size: 300% 300%;
+    animation: gradient-border 3s ease infinite;
+    opacity: 0.3;
+    filter: blur(8px);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600;
+  }
+  
+  .text-gradient-secondary {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-cyan-400;
+  }
+  
+  .glow-purple {
+    @apply shadow-lg shadow-purple-500/50;
+  }
+  
+  .glow-blue {
+    @apply shadow-lg shadow-blue-500/50;
+  }
+  
+  .glow-pink {
+    @apply shadow-lg shadow-pink-500/50;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out;
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes gradient-border {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* DeFi specific styles */
+.defi-grid {
+  background-image: 
+    linear-gradient(to right, rgba(168, 85, 247, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.crypto-particle {
+  @apply absolute w-2 h-2 rounded-full bg-gradient-to-r from-purple-400 to-pink-400;
+  opacity: 0.6;
+  animation: particleFloat 8s linear infinite;
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(100vh) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-100px) translateX(100px);
+    opacity: 0;
+  }
+}
+
+/* Scrollbar customizado */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #a855f7, #ec4899);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #9333ea, #db2777);
+}
+
+
+
